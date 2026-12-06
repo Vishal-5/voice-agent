@@ -1,0 +1,68 @@
+[package]
+name = "jarvis-assistant"
+version = "1.0.0"
+description = "Secure, local-first JARVIS AI desktop assistant for Windows"
+authors = ["Vishal"]
+edition = "2021"
+
+[lib]
+name = "jarvis_assistant_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.1", features = [] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.41", features = ["full"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+sysinfo = "0.32"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.11", features = ["v4"] }
+thiserror = "2.0"
+anyhow = "1.0"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+url = "2.5"
+sha2 = "0.10"
+hex = "0.4"
+trash = "5.1"
+walkdir = "2.5"
+regex = "1.11"
+parking_lot = "0.12"
+
+# Optional native local AI / voice backends (enable via Cargo features when SDKs are present)
+# llama-cpp-2 = { version = "0.1", optional = true }
+# vosk = { version = "0.3", optional = true }
+# whisper-rs = { version = "0.12", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+  "Win32_Foundation",
+  "Win32_System_JobObjects",
+  "Win32_System_Threading",
+  "Win32_System_ProcessStatus",
+  "Win32_System_Power",
+  "Win32_System_Shutdown",
+  "Win32_System_Com",
+  "Win32_Security_Credentials",
+  "Win32_Security_Cryptography",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_Media_Audio",
+  "Win32_Media_Audio_Endpoints",
+] }
+
+[features]
+default = []
+local-llm = []
+vosk-stt = []
+whisper-stt = []
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

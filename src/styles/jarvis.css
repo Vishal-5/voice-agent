@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --jarvis-bg: #040914;
+  --jarvis-panel: rgba(10, 22, 44, 0.72);
+  --jarvis-cyan: #22d3ee;
+  --jarvis-blue: #3b82f6;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 50% 20%, #0b1b36 0%, #040914 65%);
+  color: #e0f7ff;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.glass-panel {
+  background: var(--jarvis-panel);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(34, 211, 238, 0.2);
+  box-shadow: 0 0 24px rgba(14, 165, 233, 0.08);
+}
+
+.hud-ring-outer {
+  animation: spin-slow 18s linear infinite;
+}
+
+.hud-ring-inner {
+  animation: spin-reverse 11s linear infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes wave-pulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.wave-bar {
+  animation: wave-pulse 1.1s ease-in-out infinite;
+}

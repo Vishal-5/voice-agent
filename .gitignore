@@ -1,0 +1,52 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+dist-ssr/
+
+# Rust / Cargo / Tauri Build Artifacts
+src-tauri/target/
+src-tauri/gen/
+**/*.rs.bk
+*.pdb
+
+# Local AI & Voice Models (large binaries — do not push to GitHub)
+models/
+*.gguf
+*.ggml
+*.onnx
+
+# Local Private Data, Memory, Audit Logs & Secrets
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.jsonl
+logs/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# IDE & Editor Files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test & Coverage Artifacts
+coverage/
+.vitest/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
